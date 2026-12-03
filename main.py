@@ -37,6 +37,14 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Round-trip check: the file the judge will read must be exactly the
+    # line we validated above, not a truncated or re-encoded copy.
+    with open(os.path.join(out_dir, "entry.txt"), "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, (
+        f"entry.txt round-trip mismatch: wrote {len(LINE)} chars, "
+        f"read back {len(written)} chars"
+    )
     print(LINE)
 
 
